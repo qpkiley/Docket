@@ -36,7 +36,7 @@ pip install -r requirements.txt
 
 **2. Get your credentials**
 
-Canvas access comes in two flavors — use whichever one your school gives you.
+Docket can access your Canvas in two ways. Some schools prohibit external use of Canvas personal access tokens; if this applies to you, please use Option B. Otherwise, use Option A.
 
 - **Option A — personal access token** (richer data: points possible,
   full syllabus text). Canvas → Account → Settings → scroll to "Approved
