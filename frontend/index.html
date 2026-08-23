@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Docket — your semester, indexed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">§</span>
+    <div class="brand-text">
+      <h1>Docket</h1>
+      <p>your semester, indexed</p>
+    </div>
+  </div>
+
+  <div class="status-strip" id="statusStrip">
+    <span class="status-pill" id="canvasStatus">Canvas —</span>
+    <span class="status-pill" id="aiStatus">AI —</span>
+  </div>
+
+  <div class="topbar-actions">
+    <button class="btn btn-ghost" id="uploadBtn">Upload syllabus</button>
+    <button class="btn btn-primary" id="syncBtn">Sync Canvas</button>
+  </div>
+</header>
+
+<div class="course-rail" id="courseRail">
+  <span class="rail-label">Courses</span>
+  <div class="chip-row" id="chipRow"></div>
+</div>
+
+<main class="layout">
+
+  <section class="agenda" aria-label="Upcoming work">
+    <div class="agenda-head">
+      <h2>The docket</h2>
+      <span class="agenda-count" id="itemCount"></span>
+    </div>
+    <div id="agendaGroups"></div>
+  </section>
+
+  <section class="chat-panel" aria-label="Ask about your semester">
+    <div class="chat-head">
+      <h2>Office hours</h2>
+      <p>Ask anything about your classes, deadlines, or policies.</p>
+    </div>
+    <div class="chat-log" id="chatLog">
+      <div class="chat-msg chat-msg--ai">
+        <p>I've got your synced courses and deadlines on hand. Try "what's due this week" or "what's the late policy for my Bio class."</p>
+      </div>
+    </div>
+    <form class="chat-input-row" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Ask about your semester…" autocomplete="off" />
+      <button type="submit" class="btn btn-primary btn-send">Ask</button>
+    </form>
+  </section>
+
+</main>
+
+<!-- Upload syllabus modal -->
+<dialog id="uploadDialog" class="modal">
+  <form id="uploadForm" class="modal-body">
+    <h3>Upload a syllabus</h3>
+    <p class="modal-hint">For courses where Canvas doesn't have the dates already. PDF or plain text.</p>
+    <label class="field">
+      <span>Course</span>
+      <select id="uploadCourseSelect" required></select>
+    </label>
+    <label class="field">
+      <span>File</span>
+      <input type="file" id="uploadFile" accept=".pdf,.txt" required />
+    </label>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="cancelUpload">Cancel</button>
+      <button type="submit" class="btn btn-primary">Extract dates</button>
+    </div>
+    <p class="modal-status" id="uploadStatus"></p>
+  </form>
+</dialog>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
