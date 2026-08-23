@@ -1,4 +1,4 @@
-# Docket — your semester, indexed
+# Docket
 
 A small self-hosted app that pulls your courses, assignments, and exam dates
 from Canvas, lets you fill gaps with an uploaded syllabus PDF, and puts an
